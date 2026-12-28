@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>12 ЧАСОВ — Заброшенный дом</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <section id="menu" class="overlay">
+    <div class="menu-card">
+      <p class="eyebrow">ПСИХОЛОГИЧЕСКИЙ ХОРРОР</p>
+      <h1>12 ЧАСОВ</h1>
+      <p class="subtitle">ЗАБРОШЕННЫЙ ДОМ</p>
+      <p class="story">Ты очнулся в доме, которого нет на карте. Дверь заперта. Внутри кто-то ходит. Найди ключ и продержись до 08:00.</p>
+      <button id="startButton" class="primary">НАЧАТЬ НОЧЬ</button>
+      <p class="hint">WASD — движение · мышь — обзор · Shift — бег · F — фонарик · E — действие</p>
+    </div>
+  </section>
+
+  <section id="endScreen" class="overlay hidden">
+    <div class="menu-card">
+      <p class="eyebrow">12 ЧАСОВ</p>
+      <h1 id="endTitle">КОНЕЦ</h1>
+      <p id="endText"></p>
+      <button id="restartButton" class="primary">ИГРАТЬ СНОВА</button>
+    </div>
+  </section>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="hud-box"><span class="muted">ВРЕМЯ</span><strong id="clock">20:00</strong></div>
+      <div class="hud-box"><span class="muted">ЗАДАНИЕ</span><strong id="objective">Найди ключ от выхода</strong></div>
+    </div>
+    <div class="hud-bottom">
+      <div class="meter"><span>🔦 Батарея</span><div class="track"><i id="batteryBar"></i></div><b id="batteryText">100%</b></div>
+      <div id="status">Ты слышишь тихие шаги...</div>
+    </div>
+  </div>
+
+  <div id="crosshair">+</div>
+  <div id="toast"></div>
+
+  <div id="mobileControls">
+    <div class="pad">
+      <button data-key="w" class="up">▲</button>
+      <button data-key="a" class="left">◀</button>
+      <button data-key="s" class="down">▼</button>
+      <button data-key="d" class="right">▶</button>
+    </div>
+    <div class="mobile-actions">
+      <button id="mobileFlash">🔦</button>
+      <button id="mobileRun">БЕГ</button>
+      <button id="mobileUse">ДЕЙСТВИЕ</button>
+    </div>
+  </div>
+
+  <script>
+    // Показываем понятную причину, если игровой модуль или Three.js не загрузился.
+    window.addEventListener("error", function (event) {
+      if (!window.__horrorGameReady) {
+        const box = document.getElementById("loadError");
+        if (box) {
+          box.hidden = false;
+          box.textContent = "Не удалось загрузить игру. Проверь интернет и открой сайт через GitHub Pages или VS Code Live Server. Подробности: " + (event.message || "ошибка загрузки JavaScript");
+        }
+      }
+    });
+    window.addEventListener("unhandledrejection", function (event) {
+      if (!window.__horrorGameReady) {
+        const box = document.getElementById("loadError");
+        if (box) {
+          box.hidden = false;
+          box.textContent = "Не загрузилась библиотека Three.js. Проверь подключение к интернету и обнови страницу.";
+        }
+      }
+    });
+  </script>
+  <div id="loadError" role="alert" hidden></div>
+  <script type="module" src="script.js" onerror="document.getElementById('loadError').hidden=false;document.getElementById('loadError').textContent='Не загрузился script.js или Three.js. Запусти проект через Live Server или GitHub Pages и проверь интернет.'"></script>
+</body>
+</html>
